@@ -33,7 +33,7 @@ contract MultisendTest is Test {
 
         address loggedTarget = address(uint160(uint256(callExecuted.topics[1])));
         uint256 loggedValue = uint256(callExecuted.topics[2]);
-        bytes4 loggedSelector = bytes4(callExecuted.topics[3]);
+        bytes4 loggedSelector = bytes4(uint32(uint256(callExecuted.topics[3])));
         bytes4 expectedSelector = bytes4(keccak256("transfer(address,uint256)"));
 
         assertEq(loggedTarget, target, "mismatched target");
